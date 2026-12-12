@@ -1,0 +1,10 @@
+hypercoast[legacy,viz]==0.29.0
+earthaccess
+netCDF4
+rasterio
+numpy
+shapely
+scikit-learn
+matplotlib
+Pillow
+jupyterlab

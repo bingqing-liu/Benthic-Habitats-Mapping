@@ -1,0 +1,9 @@
+data/
+outputs/
+*.nc
+*.tif
+*.tiff
+*.geojson
+*.joblib
+.ipynb_checkpoints/
+__pycache__/
