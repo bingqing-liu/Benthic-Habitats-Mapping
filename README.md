@@ -2,6 +2,11 @@
 
 Notebook workflows for mapping benthic habitats from satellite imagery.
 
+## Sentinel-2 MSI Quick Start
+
+- [Open the Sentinel-2 Level-2A seagrass notebook](book/sentinel-2-benthic-habitat-mapping.ipynb)
+- Use an extracted Copernicus SAFE and export geographic polygons from the local editor.
+
 ## EMIT Quick Start
 
 **Review draft.** Start with NASA Level-2A surface reflectance. No ACOLITE.
