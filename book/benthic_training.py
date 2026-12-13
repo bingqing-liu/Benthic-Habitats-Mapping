@@ -3,7 +3,10 @@
 import joblib
 import numpy as np
 import rasterio as rio
-from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier, HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import average_precision_score, balanced_accuracy_score
 from sklearn.model_selection import StratifiedGroupKFold
 
@@ -18,7 +21,7 @@ def _mask(path,src):
         return m.read(1,masked=True).filled(0)==1
 
 def train_seagrass(image, labels, *, valid_mask=None, prediction_mask=None, threshold=.5, sample_cap=1200, seed=42, class_map=None):
-    """Compare two tree models with grouped holdouts; default to RF when needed."""
+    """Compare four baselines on identical grouped holdouts; default to RF when needed."""
     image=Path(image).resolve(strict=True)
     if image!=labels.reference:
         raise ValueError("Rasterize labels on the same GeoTIFF used for training.")
@@ -60,6 +63,8 @@ def train_seagrass(image, labels, *, valid_mask=None, prediction_mask=None, thre
     target_names={int(c):labels.class_names.get(int(c),f"class_{int(c)}") for c in codes}
     factories={
       "random_forest":lambda:RandomForestClassifier(n_estimators=140,min_samples_leaf=6,random_state=seed,class_weight="balanced",n_jobs=4),
+      "logistic_regression":lambda:make_pipeline(StandardScaler(),LogisticRegression(max_iter=500,class_weight="balanced",random_state=seed)),
+      "gradient_boosting":lambda:HistGradientBoostingClassifier(max_iter=120,min_samples_leaf=12,class_weight="balanced",random_state=seed),
       "extra_trees":lambda:ExtraTreesClassifier(n_estimators=140,min_samples_leaf=6,random_state=seed,class_weight="balanced",n_jobs=4),
     }
     folds=[]
@@ -130,7 +135,7 @@ def save_seagrass_outputs(folder, labels, run):
         with rio.open(folder/name,"w",**template,dtype=z.dtype,nodata=nodata) as d:
             d.write(z,1);d.update_tags(meaning={"training_labels.tif":"Human label classes; see model_review.json; 255 unknown",
                 "candidate_labels.tif":"Predicted class codes; 255 excluded or uncertain; see model_review.json",
-                "candidate_scores.tif":"uncalibrated RF/ET ranking; not field-confirmed"}[name])
+                "candidate_scores.tif":"uncalibrated model score; not field-confirmed"}[name])
     if run["report"]["class_map"]:
         with rio.open(folder/"mapped_training_targets.tif","w",**template,dtype="uint8",nodata=UNKNOWN) as d:
             d.write(run["targets"],1)
@@ -166,6 +171,7 @@ def plot_seagrass_review(image,labels,run,rgb_bands):
         a.set_title(t,fontsize=9)
     ax[0].legend(handles=[Patch(color=colors[i],label=n) for i,n in labels.class_names.items() if i<255],fontsize=6,loc="lower left")
     fig.colorbar(score,ax=ax[1],orientation="horizontal",fraction=.045,label=run["report"]["score_meaning"])
+    plt.close(fig)
     return fig
 
 
@@ -192,4 +198,7 @@ def train_benthic_labels(image, labels, output, *, valid_mask, rgb_bands):
     folder = save_seagrass_outputs(output, labels, fit)
     figure = plot_seagrass_review(image, labels, fit, rgb_bands)
     figure.savefig(folder / "review.png", dpi=140, bbox_inches="tight")
+    print(fit["report"]["selection"])
+    for name, metrics in fit["report"]["comparison"].items():
+        print(f"{name}: AP={metrics['mean_average_precision']:.3f}, balanced accuracy={metrics['mean_balanced_accuracy']:.3f}")
     return folder, figure
