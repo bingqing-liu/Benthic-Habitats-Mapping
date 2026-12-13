@@ -3,10 +3,7 @@
 import joblib
 import numpy as np
 import rasterio as rio
-from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier, HistGradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, balanced_accuracy_score
 from sklearn.model_selection import StratifiedGroupKFold
 
@@ -21,7 +18,7 @@ def _mask(path,src):
         return m.read(1,masked=True).filled(0)==1
 
 def train_seagrass(image, labels, *, valid_mask=None, prediction_mask=None, threshold=.5, sample_cap=1200, seed=42, class_map=None):
-    """Compare four baselines on identical grouped holdouts; default to RF when needed."""
+    """Train Random Forest; evaluate on held-out polygon groups when possible."""
     image=Path(image).resolve(strict=True)
     if image!=labels.reference:
         raise ValueError("Rasterize labels on the same GeoTIFF used for training.")
@@ -61,12 +58,11 @@ def train_seagrass(image, labels, *, valid_mask=None, prediction_mask=None, thre
         raise ValueError("Need usable pixels from at least two training classes.")
     binary=set(codes)=={0,1}
     target_names={int(c):labels.class_names.get(int(c),f"class_{int(c)}") for c in codes}
-    factories={
-      "random_forest":lambda:RandomForestClassifier(n_estimators=140,min_samples_leaf=6,random_state=seed,class_weight="balanced",n_jobs=4),
-      "logistic_regression":lambda:make_pipeline(StandardScaler(),LogisticRegression(max_iter=500,class_weight="balanced",random_state=seed)),
-      "gradient_boosting":lambda:HistGradientBoostingClassifier(max_iter=120,min_samples_leaf=12,class_weight="balanced",random_state=seed),
-      "extra_trees":lambda:ExtraTreesClassifier(n_estimators=140,min_samples_leaf=6,random_state=seed,class_weight="balanced",n_jobs=4),
-    }
+    def make_model():
+        return RandomForestClassifier(
+            n_estimators=140, min_samples_leaf=6, class_weight="balanced",
+            random_state=seed, n_jobs=4,
+        )
     folds=[]
     n=min(3,*(len(np.unique(groups[y==v])) for v in codes))
     if n>=2:
@@ -74,28 +70,34 @@ def train_seagrass(image, labels, *, valid_mask=None, prediction_mask=None, thre
             assert not set(groups[tr])&set(groups[te])
             if np.array_equal(np.unique(y[tr]),codes) and np.array_equal(np.unique(y[te]),codes):
                 folds.append((tr,te))
-    results={}
-    if len(folds)>=2:
-        for name,make in factories.items():
-            tests=[]
-            for tr,te in folds:
-                prob=make().fit(X[tr],y[tr]).predict_proba(X[te])
-                if binary:
-                    ap=average_precision_score(y[te],prob[:,1])
-                    predicted=(prob[:,1]>=threshold).astype(np.uint8)
-                else:
-                    ap=np.mean([average_precision_score(y[te]==v,prob[:,i]) for i,v in enumerate(codes)])
-                    predicted=codes[np.argmax(prob,axis=1)]
-                tests.append({"average_precision":float(ap),
-                              "balanced_accuracy":float(balanced_accuracy_score(y[te],predicted)),
-                              "test_pixels":int(len(te))})
-            results[name]={"folds":tests,"mean_average_precision":float(np.mean([z["average_precision"] for z in tests])),
-                           "mean_balanced_accuracy":float(np.mean([z["balanced_accuracy"] for z in tests]))}
-        chosen=max(results,key=lambda k:(results[k]["mean_average_precision"],results[k]["mean_balanced_accuracy"]))
-        selection="Highest mean average precision on the identical polygon-group folds. Same-scene check, not field accuracy."
+    validation = {}
+    if len(folds) >= 2:
+        tests = []
+        for tr, te in folds:
+            prob = make_model().fit(X[tr], y[tr]).predict_proba(X[te])
+            if binary:
+                ap = average_precision_score(y[te], prob[:, 1])
+                predicted = (prob[:, 1] >= threshold).astype(np.uint8)
+            else:
+                ap = np.mean([
+                    average_precision_score(y[te] == v, prob[:, i])
+                    for i, v in enumerate(codes)
+                ])
+                predicted = codes[np.argmax(prob, axis=1)]
+            tests.append({
+                "average_precision": float(ap),
+                "balanced_accuracy": float(balanced_accuracy_score(y[te], predicted)),
+                "test_pixels": int(len(te)),
+            })
+        validation = {
+            "folds": tests,
+            "mean_average_precision": float(np.mean([z["average_precision"] for z in tests])),
+            "mean_balanced_accuracy": float(np.mean([z["balanced_accuracy"] for z in tests])),
+        }
+        status = "Random Forest evaluated on held-out groups in this scene; no field validation."
     else:
-        chosen="random_forest"; selection="Too few usable spatial folds to select a winner; random forest is the baseline only."
-    model=factories[chosen]().fit(X,y)
+        status = "Random Forest fitted; too few independent groups for held-out validation."
+    model = make_model().fit(X, y)
     scores=np.full(domain.shape,np.nan,np.float32)
     candidates=np.full(domain.shape,UNKNOWN,np.uint8)
     indexes=np.flatnonzero(domain)
@@ -112,7 +114,7 @@ def train_seagrass(image, labels, *, valid_mask=None, prediction_mask=None, thre
             candidates.ravel()[q]=(prob[:,1]>=threshold).astype(np.uint8)
         else:
             candidates.ravel()[q]=np.where(conf>=threshold,codes[prob.argmax(axis=1)],UNKNOWN)
-    report={"model":chosen,"selection":selection,"heldout_folds":len(folds),"comparison":results,
+    report={"model":"random_forest","validation_status":status,"heldout_folds":len(folds),"validation":validation,
             "threshold":float(threshold),"spatial_buffer_m":float(labels.buffer_m),"bands":bands,
             "training_pixels":{str(int(i)):int((y==i).sum()) for i in codes},"prediction_pixels":int(domain.sum()),
             "conflict_pixels_ignored":labels.conflict_pixels,"label_classes":labels.class_names,
@@ -198,7 +200,8 @@ def train_benthic_labels(image, labels, output, *, valid_mask, rgb_bands):
     folder = save_seagrass_outputs(output, labels, fit)
     figure = plot_seagrass_review(image, labels, fit, rgb_bands)
     figure.savefig(folder / "review.png", dpi=140, bbox_inches="tight")
-    print(fit["report"]["selection"])
-    for name, metrics in fit["report"]["comparison"].items():
-        print(f"{name}: AP={metrics['mean_average_precision']:.3f}, balanced accuracy={metrics['mean_balanced_accuracy']:.3f}")
+    print(fit["report"]["validation_status"])
+    metrics = fit["report"]["validation"]
+    if metrics:
+        print(f"AP={metrics['mean_average_precision']:.3f}, balanced accuracy={metrics['mean_balanced_accuracy']:.3f}")
     return folder, figure
