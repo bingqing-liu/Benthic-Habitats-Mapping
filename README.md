@@ -66,3 +66,9 @@ The two paired-scene notebooks use HyperCoast directly and do not require the lo
 - [src/benthic_mapping/](src/benthic_mapping/): the local polygon editor, shared label rasterization and training functions, and separate EMIT and Sentinel-2 MSI preparation modules.
 
 Source imagery, exported labels, and generated predictions stay local.
+
+## Multi-Sensor Data Fusion
+
+This notebook combines EMIT hyperspectral reflectance with the finer spatial detail of Sentinel-2 MSI. It starts with an aligned pair of GeoTIFFs, runs a pretrained fusion model, and exports a georeferenced 51-band reflectance image on a 20 m grid. The fused image is an input for downstream habitat mapping, not a seagrass classification.
+
+[EMIT × Sentinel-2 MSI Fusion](https://github.com/bingqing-liu/EMIT-Sentinel2-Fusion/blob/main/EMIT-Sentinel2-Fusion.ipynb) · [Open in Colab](https://colab.research.google.com/github/bingqing-liu/EMIT-Sentinel2-Fusion/blob/main/EMIT-Sentinel2-Fusion.ipynb)
