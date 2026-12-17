@@ -27,7 +27,7 @@ These two notebooks show how to search for, download, and visualize paired surfa
 
 ## Prepare Seagrass Labels
 
-Automated seagrass mapping starts with enough reliable labels to represent the habitats and conditions students will encounter. The Sentinel-2 MSI and EMIT notebooks show how to draw georeferenced polygons, export them as GeoJSON, and turn them into raster labels aligned with the imagery for model training. Leave uncertain and unmarked areas unknown. A similar PlanetScope labeling notebook is in development and is not yet available.
+Automated seagrass mapping starts with enough reliable labels to represent the habitats and conditions students will encounter. The Sentinel-2 MSI and EMIT notebooks show how to draw georeferenced polygons, export them as GeoJSON, and turn them into raster labels aligned with the imagery for model training. Leave uncertain and unmarked areas unknown.
 
 <a name="sentinel-2-msi-quick-start"></a>
 
@@ -49,6 +49,12 @@ Start with NASA EMIT Level-2A surface reflectance and its matching quality mask.
 
 ![Side-by-side EMIT RGB and model-predicted seagrass in Apalachicola Bay and St. George Sound, February 1, 2025](assets/emit-seagrass-comparison.png)
 
+### PlanetScope
+
+Start with an authorized PlanetScope 8-band surface-reflectance GeoTIFF. Draw habitat polygons in the RGB editor, export them as GeoJSON, and create raster labels on the PlanetScope image grid. The notebook can use a matching UDM2 quality mask, and keeps any model predictions separate from the manual labels.
+
+[PlanetScope Seagrass Labels](book/planetscope-benthic-habitat-mapping.ipynb)
+
 ### Run the annotation and training notebooks locally
 
 From the repository root, in a Python 3.11 or newer environment:
@@ -62,8 +68,8 @@ The two paired-scene notebooks use HyperCoast directly and do not require the lo
 
 ### Repository layout
 
-- [book/](book/): the four notebooks and their saved outputs.
-- [src/benthic_mapping/](src/benthic_mapping/): the local polygon editor, shared label rasterization and training functions, and separate EMIT and Sentinel-2 MSI preparation modules.
+- [book/](book/): the notebooks and their saved outputs.
+- [src/benthic_mapping/](src/benthic_mapping/): the local polygon editor, shared label rasterization and training functions, and sensor-specific preparation modules for EMIT, Sentinel-2 MSI, and PlanetScope.
 
 Source imagery, exported labels, and generated predictions stay local.
 
