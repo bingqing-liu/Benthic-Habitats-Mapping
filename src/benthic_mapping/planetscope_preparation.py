@@ -60,3 +60,17 @@ def prepare_planetscope_scene(image, output, *, bounds=None, udm2=None):
         with rio.open(valid, "w", count=1, dtype="uint8", **profile) as dst:
             dst.write(usable.astype("uint8"), 1)
     return cropped, valid
+
+
+def save_planetscope_training_labels(crop, labels, output):
+    """Save manual labels on the native grid, excluding only unobserved pixels."""
+    output = Path(output)
+    with rio.open(crop) as src:
+        valid = src.dataset_mask() > 0
+        profile = src.profile
+    labels.raster[~valid] = 255
+    labels.polygon_ids[~valid] = 0
+    profile.update(count=1, dtype="uint8", nodata=255)
+    with rio.open(output, "w", **profile) as dst:
+        dst.write(labels.raster, 1)
+    return output
