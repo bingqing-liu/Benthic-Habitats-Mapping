@@ -1,6 +1,18 @@
-# Benthic Habitats Mapping
+# Benthic Habitat Mapping
 
-Notebook workflows for mapping benthic habitats from satellite imagery.
+This repository provides Jupyter notebooks for high-resolution benthic habitat mapping, with a focus on seagrass ecosystems. The workflows use hyperspectral and multispectral satellite imagery from **EMIT (60 m), Sentinel-2 MSI (10–20 m), and PlanetScope (3 m)**.
+
+The goal is to make seagrass and other benthic habitat mapping accessible, reproducible, and interactive across diverse coastal environments.
+
+The notebooks and workflows in development cover:
+
+- **Data Acquisition**: Search for and download satellite observations that overlap in space and time. [Try the EMIT and Sentinel-2 pairing notebook](book/match-emit-sentinel-2-scenes.ipynb).
+- **Data Visualization**: Explore interactive maps and spectra, and compare imagery across sensors.
+- **Training Label Preparation**: Draw georeferenced annotations and create reference labels.
+- **Multi-Sensor Data Fusion**: Combine hyperspectral imagery with higher-spatial-resolution multispectral imagery to retain spectral detail at finer spatial scales.
+- **Foundation Model–Enabled Seagrass Mapping**: Develop and evaluate foundation models and downstream classification and segmentation methods for seagrass and other benthic habitats.
+
+This repository is under active development. New notebooks, datasets, and examples will be added as the workflows evolve.
 
 ## Sentinel-2 MSI Quick Start
 
