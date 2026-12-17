@@ -51,10 +51,20 @@ Start with Sentinel-2 MSI Level-2A surface reflectance from an extracted Coperni
 
 - [Review the EMIT notebook on GitHub](book/emit-benthic-habitat-mapping.ipynb)
 
-To run locally from a Python 3.11 or newer environment:
+### Run the annotation and training notebooks locally
+
+From the repository root, in a Python 3.11 or newer environment:
 
 ```bash
 python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
-The repository includes code only. Imagery, label exports and generated predictions stay local.
+The two paired-scene notebooks use HyperCoast directly and do not require the local workflow package. Follow their setup cells on GitHub or Colab.
+
+### Repository layout
+
+- [book/](book/): the four notebooks and their saved outputs.
+- [src/benthic_mapping/](src/benthic_mapping/): the local polygon editor, shared label rasterization and training functions, and separate EMIT and Sentinel-2 MSI preparation modules.
+
+Source imagery, exported labels, and generated predictions stay local.
