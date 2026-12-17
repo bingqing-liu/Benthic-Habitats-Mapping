@@ -1,5 +1,7 @@
 # Benthic Habitat Mapping
 
+![Seagrass bed photographed from the waterline](seagrass-cover.png)
+
 This repository provides Jupyter notebooks for high-resolution benthic habitat mapping, with a focus on seagrass ecosystems. The workflows use hyperspectral and multispectral satellite imagery from **EMIT (60 m), Sentinel-2 MSI (10–20 m), and PlanetScope (3 m)**.
 
 The goal is to make seagrass and other benthic habitat mapping accessible, reproducible, and interactive across diverse coastal environments.
