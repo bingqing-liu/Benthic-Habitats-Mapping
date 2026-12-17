@@ -35,7 +35,7 @@ Automated seagrass mapping starts with enough reliable labels to represent the h
 
 Start with Sentinel-2 MSI Level-2A surface reflectance from an extracted Copernicus SAFE. In the local editor, use the RGB view to outline recognizable seagrass and other habitats, then export the polygons and rasterize them on the 10 m imagery grid. The notebook uses all ten 10 m and 20 m reflectance bands for training and keeps the manual labels separate from model predictions.
 
-[Open the Sentinel-2 MSI Level-2A seagrass notebook](book/sentinel-2-benthic-habitat-mapping.ipynb)
+[Sentinel 2-MSI Seagrass Labels](book/sentinel-2-benthic-habitat-mapping.ipynb)
 
 ![Sentinel-2 MSI RGB and candidate seagrass overlay for Apalachicola Bay and St. George Sound](assets/sentinel-2-msi-seagrass-comparison.png)
 
