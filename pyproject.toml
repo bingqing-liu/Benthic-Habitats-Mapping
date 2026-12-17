@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benthic-mapping-workflows"
+version = "0.1.0"
+description = "Project-specific support for the benthic habitat mapping notebooks"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"benthic_mapping.annotation" = ["annotator_template.html"]
