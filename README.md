@@ -1,6 +1,6 @@
 # Benthic Habitat Mapping
 
-![Seagrass bed photographed from the waterline](seagrass-cover.png)
+<img src="seagrass-banner.png" width="850" alt="Seagrass bed photographed from the waterline">
 
 This repository provides Jupyter notebooks for high-resolution benthic habitat mapping, with a focus on seagrass ecosystems. The workflows use hyperspectral and multispectral satellite imagery from **EMIT (60 m), Sentinel-2 MSI (10–20 m), and PlanetScope (3 m)**.
 
@@ -17,6 +17,8 @@ The notebooks and workflows in development cover:
 This repository is under active development. New notebooks, datasets, and examples will be added as the workflows evolve.
 
 ## Sentinel-2 MSI Quick Start
+
+![Sentinel-2 MSI RGB and candidate seagrass overlay for Apalachicola Bay and St. George Sound](sentinel-2-msi-seagrass-comparison.png)
 
 - [Open the Sentinel-2 Level-2A seagrass notebook](book/sentinel-2-benthic-habitat-mapping.ipynb)
 - Use an extracted Copernicus SAFE and export geographic polygons from the local editor.
