@@ -22,8 +22,8 @@ Satellite observations often involve a trade-off between spatial and spectral re
 
 These two notebooks show how to search for, download, and visualize paired surface-reflectance scenes:
 
-- [EMIT × Sentinel-2 MSI](book/match-emit-sentinel-2-scenes.ipynb): Find Level-2A scenes acquired within 24 hours of each other, preview the matches, and compare a selected pair with aligned RGB and interactive spectral maps.
-- [Sentinel-2 MSI × PlanetScope](book/match-sentinel-2-planetscope-scenes.ipynb): Find same-day pairs, compare RGB imagery, and screen their shared coverage for clouds and sunglint. Downloading PlanetScope imagery requires authorized Planet access.
+- [EMIT × Sentinel-2 MSI](book/match-emit-sentinel-2-scenes.ipynb): Find Level-2A scenes acquired within 24 hours of each other, preview the matches, and compare a selected pair with aligned RGB and interactive spectral maps. [Open in Colab](https://colab.research.google.com/github/bingqing-liu/Benthic-Habitats-Mapping/blob/main/book/match-emit-sentinel-2-scenes.ipynb)
+- [Sentinel-2 MSI × PlanetScope](book/match-sentinel-2-planetscope-scenes.ipynb): Find same-day pairs, compare RGB imagery, and screen their shared coverage for clouds and sunglint. Downloading PlanetScope imagery requires authorized Planet access. [Open in Colab](https://colab.research.google.com/github/bingqing-liu/Benthic-Habitats-Mapping/blob/main/book/match-sentinel-2-planetscope-scenes.ipynb)
 
 ## Sentinel-2 MSI Quick Start
 
