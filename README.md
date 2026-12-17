@@ -8,13 +8,18 @@ The goal is to make seagrass and other benthic habitat mapping accessible, repro
 
 The notebooks and workflows in development cover:
 
-- **Data Acquisition**: Search for and download satellite observations that overlap in space and time. [Try the EMIT and Sentinel-2 pairing notebook](book/match-emit-sentinel-2-scenes.ipynb).
+- **Data Acquisition**: Search for and download satellite observations that overlap in space and time.
 - **Data Visualization**: Explore interactive maps and spectra, and compare imagery across sensors.
 - **Training Label Preparation**: Draw georeferenced annotations and create reference labels.
 - **Multi-Sensor Data Fusion**: Combine hyperspectral imagery with higher-spatial-resolution multispectral imagery to retain spectral detail at finer spatial scales.
 - **Foundation Model–Enabled Seagrass Mapping**: Develop and evaluate foundation models and downstream classification and segmentation methods for seagrass and other benthic habitats.
 
 This repository is under active development. New notebooks, datasets, and examples will be added as the workflows evolve.
+
+## Data Search, Download, and Visualization
+
+- [EMIT and Sentinel-2](book/match-emit-sentinel-2-scenes.ipynb): Search for Level-2A scenes up to 24 hours apart, preview the matches, and open the selected pair on interactive maps.
+- [Sentinel-2 and PlanetScope](book/match-sentinel-2-planetscope-scenes.ipynb): Find same-day surface-reflectance pairs, compare RGB, and screen shared coverage, cloud masks, and sunglint. Requires authorized Planet access.
 
 ## Sentinel-2 MSI Quick Start
 
