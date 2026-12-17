@@ -27,18 +27,17 @@ These two notebooks show how to search for, download, and visualize paired surfa
 
 ## Prepare Seagrass Labels
 
-Start with reliable manual labels for seagrass and other known habitats. Draw georeferenced polygons, export them as GeoJSON, and rasterize them on the same grid as the source imagery. Leave uncertain and unmarked areas unknown rather than labeling them as non-seagrass. Keep the manual labels separate from model-generated predictions.
-
-The same labeling workflow is planned for PlanetScope; a PlanetScope labeling notebook is not available yet.
+Automated seagrass mapping starts with enough reliable labels to represent the habitats and conditions students will encounter. The Sentinel-2 MSI and EMIT notebooks show how to draw georeferenced polygons, export them as GeoJSON, and turn them into raster labels aligned with the imagery for model training. Leave uncertain and unmarked areas unknown. A similar PlanetScope labeling notebook is in development and is not yet available.
 
 <a name="sentinel-2-msi-quick-start"></a>
 
 ### Sentinel-2 MSI
 
-![Sentinel-2 MSI RGB and candidate seagrass overlay for Apalachicola Bay and St. George Sound](sentinel-2-msi-seagrass-comparison.png)
+Start with Sentinel-2 MSI Level-2A surface reflectance from an extracted Copernicus SAFE. In the local editor, use the RGB view to outline recognizable seagrass and other habitats, then export the polygons and rasterize them on the 10 m imagery grid. The notebook uses all ten 10 m and 20 m reflectance bands for training and keeps the manual labels separate from model predictions.
 
-- [Open the Sentinel-2 MSI Level-2A seagrass notebook](book/sentinel-2-benthic-habitat-mapping.ipynb)
-- Use an extracted Copernicus SAFE and export geographic polygons from the local editor.
+[Open the Sentinel-2 MSI Level-2A seagrass notebook](book/sentinel-2-benthic-habitat-mapping.ipynb)
+
+![Sentinel-2 MSI RGB and candidate seagrass overlay for Apalachicola Bay and St. George Sound](sentinel-2-msi-seagrass-comparison.png)
 
 <a name="emit-quick-start"></a>
 
