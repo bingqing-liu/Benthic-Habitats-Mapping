@@ -43,13 +43,11 @@ Start with Sentinel-2 MSI Level-2A surface reflectance from an extracted Coperni
 
 ### EMIT
 
-**Review draft.** Start with NASA Level-2A surface reflectance. No ACOLITE.
+Start with NASA EMIT Level-2A surface reflectance and its matching quality mask. In the local editor, draw habitat polygons on the RGB image and export them as GeoJSON. The notebook turns those polygons into raster labels on the EMIT grid and uses the usable hyperspectral bands for training. Manual labels and model predictions are saved separately.
 
-1. Download or open the matching EMIT reflectance and mask NetCDF files.
-2. Open the local browser editor, draw habitat polygons, and export GeoJSON.
-3. Train from the full set of usable EMIT wavelengths within the review area, then save human and model-generated labels separately.
+[EMIT Seagrass Labels](book/emit-benthic-habitat-mapping.ipynb)
 
-- [Review the EMIT notebook on GitHub](book/emit-benthic-habitat-mapping.ipynb)
+![Side-by-side EMIT RGB and model-predicted seagrass in Apalachicola Bay and St. George Sound, February 1, 2025](assets/emit-seagrass-comparison.png)
 
 ### Run the annotation and training notebooks locally
 
