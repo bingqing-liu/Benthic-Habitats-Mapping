@@ -25,14 +25,23 @@ These two notebooks show how to search for, download, and visualize paired surfa
 - [EMIT × Sentinel-2 MSI](book/match-emit-sentinel-2-scenes.ipynb): Find Level-2A scenes acquired within 24 hours of each other, preview the matches, and compare a selected pair with aligned RGB and interactive spectral maps. [Open in Colab](https://colab.research.google.com/github/bingqing-liu/Benthic-Habitats-Mapping/blob/main/book/match-emit-sentinel-2-scenes.ipynb)
 - [Sentinel-2 MSI × PlanetScope](book/match-sentinel-2-planetscope-scenes.ipynb): Find same-day pairs, compare RGB imagery, and screen their shared coverage for clouds and sunglint. Downloading PlanetScope imagery requires authorized Planet access. [Open in Colab](https://colab.research.google.com/github/bingqing-liu/Benthic-Habitats-Mapping/blob/main/book/match-sentinel-2-planetscope-scenes.ipynb)
 
-## Sentinel-2 MSI Quick Start
+## Prepare Seagrass Labels
+
+Automated seagrass mapping starts with enough reliable labels to represent the habitats and conditions students will encounter. The Sentinel-2 MSI and EMIT notebooks show how to draw georeferenced polygons, export them as GeoJSON, and turn them into raster labels aligned with the imagery for model training. Leave uncertain and unmarked areas unknown. A similar PlanetScope labeling notebook is in development and is not yet available.
+
+<a name="sentinel-2-msi-quick-start"></a>
+
+### Sentinel-2 MSI
+
+Start with Sentinel-2 MSI Level-2A surface reflectance from an extracted Copernicus SAFE. In the local editor, use the RGB view to outline recognizable seagrass and other habitats, then export the polygons and rasterize them on the 10 m imagery grid. The notebook uses all ten 10 m and 20 m reflectance bands for training and keeps the manual labels separate from model predictions.
+
+[Open the Sentinel-2 MSI Level-2A seagrass notebook](book/sentinel-2-benthic-habitat-mapping.ipynb)
 
 ![Sentinel-2 MSI RGB and candidate seagrass overlay for Apalachicola Bay and St. George Sound](sentinel-2-msi-seagrass-comparison.png)
 
-- [Open the Sentinel-2 MSI Level-2A seagrass notebook](book/sentinel-2-benthic-habitat-mapping.ipynb)
-- Use an extracted Copernicus SAFE and export geographic polygons from the local editor.
+<a name="emit-quick-start"></a>
 
-## EMIT Quick Start
+### EMIT
 
 **Review draft.** Start with NASA Level-2A surface reflectance. No ACOLITE.
 
