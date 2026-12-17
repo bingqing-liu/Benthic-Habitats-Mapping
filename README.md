@@ -47,8 +47,6 @@ Start with NASA EMIT Level-2A surface reflectance and its matching quality mask.
 
 [EMIT Seagrass Labels](book/emit-benthic-habitat-mapping.ipynb)
 
-![Side-by-side EMIT RGB and model-predicted seagrass in Apalachicola Bay and St. George Sound, February 1, 2025](assets/emit-seagrass-comparison.png)
-
 ### Run the annotation and training notebooks locally
 
 From the repository root, in a Python 3.11 or newer environment:
